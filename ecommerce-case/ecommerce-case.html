@@ -1,0 +1,766 @@
+﻿<!-- Generated for 庄子剑 portfolio -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>小艾电商 · 客服 Agent 案例 | 庄子剑</title>
+  <meta name="description" content="小艾电商案例：Spring Boot 商城与后台、FastAPI + LangGraph 客服 Agent、RAG 引用、订单工具、退款/退货 Workflow 与固定评测。">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1013;
+      --bg2: #14191e;
+      --bg3: #1a2026;
+      --ink: #e8eaec;
+      --muted: #9aa5ae;
+      --faint: #6d7882;
+      --rule: rgba(232, 234, 236, 0.12);
+      --rule-strong: rgba(232, 234, 236, 0.2);
+      --accent: #63b39a;
+      --accent-soft: rgba(99, 179, 154, 0.12);
+      --good: #82c79a;
+      --warn: #d9a441;
+      --bad: #d98577;
+      --info: #7fa6b8;
+      --max: 1120px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    a:focus-visible, .button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    ::selection { background: var(--accent); color: var(--bg); }
+    .mono { font-family: var(--font-mono); }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 14px;
+      z-index: 20;
+    }
+    .skip:focus { left: 16px; top: 16px; }
+
+    /* Header */
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .brand-mark { width: 18px; height: 18px; color: var(--accent); }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-left: auto;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .site-nav a:hover { color: var(--ink); }
+    .nav-github {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    .nav-github:hover { border-color: var(--accent); }
+
+    /* Layout */
+    main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 56px;
+      align-items: center;
+      padding: 76px 0 48px;
+    }
+    .eyebrow {
+      margin: 0 0 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 20px;
+      max-width: 24ch;
+      font-size: clamp(32px, 3.6vw, 44px);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+    }
+    .lede {
+      margin: 0 0 28px;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--ink);
+      background: transparent;
+      transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    }
+    .button:hover { border-color: var(--accent); color: var(--accent); }
+    .button.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .button.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .hero-visual {
+      margin: 0;
+      padding: 8px;
+      border: 1px solid var(--rule);
+      background: var(--bg2);
+    }
+    .hero-visual img { border: 1px solid var(--rule); }
+    .hero-visual figcaption {
+      padding: 10px 2px 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--faint);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .stat { padding: 20px 18px; border-right: 1px solid var(--rule); }
+    .stat:last-child { border-right: none; }
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .stat-label { margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+    /* Sections */
+    .section { padding: 72px 0; border-top: 1px solid var(--rule); }
+    .section-head {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .section-index {
+      padding-top: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 2.6vw, 32px);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+    }
+    .section-head p { margin: 0; max-width: 72ch; color: var(--muted); }
+
+    /* Four questions */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      border: 1px solid var(--rule);
+      background: var(--rule);
+    }
+    .qa-item { padding: 24px; background: var(--bg); }
+    .qa-tag {
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .qa-item h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+    .qa-item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Two column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .callout {
+      border-left: 2px solid var(--accent);
+      padding: 4px 0 4px 20px;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .callout strong { color: var(--accent); font-weight: 600; }
+
+    /* Feature list */
+    .feature-list { list-style: none; margin: 0; padding: 0; }
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .feature-list li:last-child { border-bottom: 1px solid var(--rule); }
+    .feature-label {
+      padding-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .feature-list p { margin: 0; color: var(--muted); font-size: 15px; }
+    .feature-list strong { color: var(--ink); font-weight: 600; }
+
+    /* Screenshots */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .shot { margin: 0; }
+    .shot img {
+      width: 100%;
+      border: 1px solid var(--rule);
+      background: var(--bg2);
+      padding: 6px;
+    }
+    .shot figcaption {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--faint);
+    }
+    .shot-wide { grid-column: 1 / -1; }
+
+    /* Metrics */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-bottom: 28px;
+      border: 1px solid var(--rule);
+      background: var(--rule);
+    }
+    .metric { padding: 20px; background: var(--bg); }
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .metric-label { margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 600px;
+      border: 1px solid var(--rule);
+    }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule);
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    td:first-child { color: var(--ink); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: var(--good); }
+    .partial { color: var(--warn); }
+    .no { color: var(--faint); }
+    .note { margin-top: 18px; color: var(--faint); font-size: 13px; line-height: 1.7; }
+
+    /* Links */
+    .link-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .link-note { margin-top: 18px; color: var(--faint); font-size: 13px; }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--rule); }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--faint);
+    }
+
+    /* Motion */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    .hero-copy { animation: rise 600ms ease-out both; }
+    .hero-visual { animation: rise 600ms ease-out 80ms both; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-copy, .hero-visual { animation: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 32px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--rule); }
+      .two-col { grid-template-columns: 1fr; gap: 32px; }
+      .qa-grid { grid-template-columns: 1fr; }
+      .shot-grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .section-head { grid-template-columns: 1fr; gap: 4px; }
+      .section-index { padding-top: 0; }
+      .site-nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .header-inner { padding: 16px 18px; }
+      main { padding: 0 18px; }
+      h1 { font-size: 32px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--rule); }
+      .stat:last-child { border-bottom: none; }
+      .feature-list li { grid-template-columns: 1fr; gap: 6px; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="小艾电商案例首页">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 7h16l-1.6 10.5a2 2 0 0 1-2 1.5H7.6a2 2 0 0 1-2-1.5L4 7Z"></path>
+          <path d="M9 7V6a3 3 0 0 1 6 0v1"></path>
+        </svg>
+        <span>Xiaoai Commerce</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#problem">问题</a>
+        <a href="#build">做法</a>
+        <a href="#use">边界</a>
+        <a href="#verify">验证</a>
+        <a href="#shots">截图</a>
+        <a href="../index.html">作品集</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/zz-147/xiaoai-ecommerce" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">独立开发 · 2026.08 – 至今 · 电商客服 Agent</p>
+        <h1>让客服回答落到真实订单、政策和售后流程上</h1>
+        <p class="lede">
+          小艾电商是一个可运行的电商演示项目：商城前台、管理后台、业务后端和客服 Agent 在同一条链路上。
+          订单与物流不靠模型猜，实时事实走工具查询；政策回答带知识库引用；退款与退货走可暂停、可审批、可恢复的 Workflow。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#build">看做法</a>
+          <a class="button" href="https://github.com/zz-147/xiaoai-ecommerce" target="_blank" rel="noopener">GitHub 仓库</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="assets/shop-home.png" alt="小艾电商商城首页，展示活动会场、商品列表和客服入口" width="1570" height="805">
+        <figcaption>商城前台 · 活动、商品、购物车、订单与客服入口</figcaption>
+      </figure>
+    </section>
+
+    <section class="stats" aria-label="项目关键数据">
+      <div class="stat">
+        <div class="stat-value">58</div>
+        <div class="stat-label">个后端 REST 接口</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">15</div>
+        <div class="stat-label">个固定评测用例</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">12</div>
+        <div class="stat-label">类用户意图路由</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">2</div>
+        <div class="stat-label">条售后 Workflow</div>
+      </div>
+    </section>
+
+    <section class="section" id="four-questions">
+      <div class="section-head">
+        <span class="section-index">00</span>
+        <div>
+          <h2>一页看懂这个项目</h2>
+          <p>问题、做法、实际使用和验证结果，先看这四点。</p>
+        </div>
+      </div>
+      <div class="qa-grid">
+        <article class="qa-item">
+          <span class="qa-tag">01 / 问题</span>
+          <h3>客服回答缺少业务事实，政策检索不准，售后动作没人管控</h3>
+          <p>订单、物流、退款进度都在业务库里，不该由模型编造；售后政策分散在多个文档里；退款和退货是高风险动作，不能让模型直接执行。</p>
+        </article>
+        <article class="qa-item">
+          <span class="qa-tag">02 / 做法</span>
+          <h3>事实走工具、政策走 RAG、流程走状态机，最后统一评测</h3>
+          <p>Agent 先做意图路由，再决定调用订单 / 物流 / 退款 / 商品工具或知识库；退款与退货进入 LangGraph Workflow，人工审批后再恢复执行。</p>
+        </article>
+        <article class="qa-item">
+          <span class="qa-tag">03 / 实际使用</span>
+          <h3>个人项目，公开可运行，支付与退款为模拟</h3>
+          <p>商城、管理后台、业务后端和 Agent 都可以本地启动；GitHub 公开代码与运行方式。不接真实资金，也不声称是企业生产系统。</p>
+        </article>
+        <article class="qa-item">
+          <span class="qa-tag">04 / 验证</span>
+          <h3>固定用例覆盖工具、引用、澄清、降级和越权</h3>
+          <p>15 个评测用例覆盖订单物流、退款资格、退款进度、商品 + RAG 联合回答、签收后退货、Prompt 注入、低置信转人工、审批恢复与幂等。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <div>
+          <h2>问题不是缺一个聊天窗，而是回答和流程接不上</h2>
+          <p>客服场景里，用户问的往往不是一句通用话术，而是“我的订单到哪了”“这笔退款能不能办”“退货要满足什么条件”。</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <ul class="feature-list">
+          <li>
+            <span class="feature-label">事实靠猜</span>
+            <p><strong>订单状态、物流节点、退款进度都在业务库里。</strong>模型直接回答就会编造，必须通过受控工具读取当前用户可访问的事实。</p>
+          </li>
+          <li>
+            <span class="feature-label">政策分散</span>
+            <p><strong>售后、发票、活动、会员规则分散在多份文档里。</strong>回答需要检索和引用来源，而不是把所有规则塞进一段超长 Prompt。</p>
+          </li>
+          <li>
+            <span class="feature-label">高风险动作</span>
+            <p><strong>退款、退货不能由模型直接提交。</strong>先要做订单与政策资格判断，再进入人工审批；审批之后还要能恢复执行。</p>
+          </li>
+          <li>
+            <span class="feature-label">链路割裂</span>
+            <p><strong>问答、工具、流程、评测各做各的。</strong>没有统一的 Trace 和固定用例，就无法判断一次改动是变好还是变坏。</p>
+          </li>
+        </ul>
+        <div>
+          <p class="callout">
+            一次真实对话：用户给出订单号询问物流，Agent 调用<strong>订单详情与物流工具</strong>，返回当前运输状态和商品信息，而不是生成一段“可能已发货”的话术。
+          </p>
+          <p class="note">
+            同一套工具也服务于退款进度查询和商品检索；工具只返回当前登录用户有权访问的订单事实。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="build">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <div>
+          <h2>做法：从意图路由到工具、知识库和售后 Workflow</h2>
+          <p>整条链路是“路由 → 事实 / 知识 → 流程 → 人工审批 → 恢复执行 → 评测”。每一步都有明确的边界，模型不直接碰业务写操作。</p>
+        </div>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-label">业务事实工具</span>
+          <p><strong>4 个只读工具：订单详情、物流、退款进度、商品检索。</strong>Agent 从 Runtime Context 获取当前用户身份，工具按订单归属校验；高风险写操作不会被注册成工具。</p>
+        </li>
+        <li>
+          <span class="feature-label">RAG 知识库</span>
+          <p><strong>6 份售后、发票、活动、会员与退货政策文档。</strong>回答带 Citation 和检索分数；低置信或没有命中时明确兜底或转人工，不把猜测包装成政策。</p>
+        </li>
+        <li>
+          <span class="feature-label">售后 Workflow</span>
+          <p><strong>未发货退款、签收后退货两条 LangGraph 状态机。</strong>校验订单事实与政策资格后暂停等待人工审批；审批通过再恢复，带幂等保护和恢复令牌校验。</p>
+        </li>
+        <li>
+          <span class="feature-label">统一治理</span>
+          <p><strong>12 类意图路由、Trace 事件、固定评测、成本统计与降级。</strong>识别 Prompt 注入和越权请求；模型不可用时走确定性兜底路径，避免整条客服链路失效。</p>
+        </li>
+      </ul>
+
+      <div class="shot-grid">
+        <figure class="shot shot-wide">
+          <img src="assets/service-chat.png" alt="小艾电商客服对话，用户询问订单物流，助手返回真实物流状态" width="1570" height="805">
+          <figcaption>客服对话：订单号来自用户输入，物流状态来自业务工具；回答里能直接看到订单号、商品和当前节点。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/admin-after-sales.png" alt="管理后台售后审批列表，展示退款和退货申请状态" width="1570" height="805">
+          <figcaption>售后审批：退款 / 退货申请进入后台，管理员审批后才继续流转。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/orders.png" alt="商城我的订单页面，展示订单状态与售后入口" width="1570" height="805">
+          <figcaption>我的订单：订单状态、金额与售后入口；客服可以从订单上下文直接进入。</figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <img src="assets/architecture.svg" alt="系统架构图：商城前台、管理后台、Spring Boot 业务后端、MySQL、客服 Agent 与模型服务" width="1200" height="700">
+          <figcaption>系统架构：前端内嵌于 Spring Boot；Agent 通过服务令牌调用业务事实接口，模型服务只负责理解与生成。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="use">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <div>
+          <h2>边界：个人项目，公开可运行，不冒充生产系统</h2>
+          <p>项目有没有真正用起来、边界在哪里。这一节写清楚，避免把演示项目说成企业生产系统。</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="callout">
+            这是<strong>个人项目</strong>，不是公司生产系统。商城、管理后台、业务后端和客服 Agent 都可本地运行，代码在 GitHub 公开；支付与退款是模拟流程，不对接真实资金。
+          </p>
+          <p class="note">
+            如果目标是生产客服，还需要接入真实订单中心、支付与风控、人工客服工作台、权限审计和线上监控；本项目验证的是“业务事实 + RAG + Workflow + 评测”的组合。
+          </p>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <span class="feature-label">公开仓库</span>
+            <p>GitHub 公开，一条 Docker Compose 启动 MySQL 与业务后端，Agent 独立启动；截图来自本地真实运行。</p>
+          </li>
+          <li>
+            <span class="feature-label">演示账号</span>
+            <p>商城用户 <span class="mono">zhangsan / 123456</span>，管理员 <span class="mono">admin / admin123456</span>，可直接复现订单与售后链路。</p>
+          </li>
+          <li>
+            <span class="feature-label">模型可替换</span>
+            <p>默认 OpenAI 兼容接口（Qwen3-8B），可替换 DeepSeek / OpenAI / Ollama；没有 Key 时可以走确定性兜底路径。</p>
+          </li>
+          <li>
+            <span class="feature-label">诚实边界</span>
+            <p>不声称已接入真实支付、生产审批或企业客服系统；不把规则化离线评测说成线上监控或 LLM-as-judge 平台。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="verify">
+      <div class="section-head">
+        <span class="section-index">04</span>
+        <div>
+          <h2>验证：用固定用例和链路证据，而不是一句“效果很好”</h2>
+          <p>评测覆盖正常问答，也覆盖失败路径：退款被拒、越权查询、Prompt 注入、低置信转人工和审批恢复。</p>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="metric-value">15</div>
+          <div class="metric-label">固定评测用例</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">4</div>
+          <div class="metric-label">只读业务工具</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">6</div>
+          <div class="metric-label">知识库政策文档</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">2</div>
+          <div class="metric-label">售后 Workflow</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">能力 / 定位</th>
+              <th scope="col">小艾电商</th>
+              <th scope="col">通用客服机器人</th>
+              <th scope="col">传统工单 / 售后系统</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>实时订单 / 物流事实</td>
+              <td class="yes">有（工具查询）</td>
+              <td class="partial">部分（需对接）</td>
+              <td class="yes">有（人工查看）</td>
+            </tr>
+            <tr>
+              <td>政策知识库与引用</td>
+              <td class="yes">有（6 份文档 + Citation）</td>
+              <td class="partial">部分（FAQ 为主）</td>
+              <td class="no">无（靠人工查）</td>
+            </tr>
+            <tr>
+              <td>退款 / 退货流程编排</td>
+              <td class="yes">有（2 条 Workflow）</td>
+              <td class="no">无</td>
+              <td class="partial">有（固定表单流程）</td>
+            </tr>
+            <tr>
+              <td>人工审批与恢复执行</td>
+              <td class="yes">有（Checkpoint + 幂等）</td>
+              <td class="no">无</td>
+              <td class="yes">有</td>
+            </tr>
+            <tr>
+              <td>固定回归评测</td>
+              <td class="yes">有（15 用例）</td>
+              <td class="partial">部分（平台能力）</td>
+              <td class="no">无</td>
+            </tr>
+            <tr>
+              <td>可观测 Trace</td>
+              <td class="yes">有（路由 / 工具 / 流程）</td>
+              <td class="partial">部分（会话日志）</td>
+              <td class="partial">部分（操作日志）</td>
+            </tr>
+            <tr>
+              <td>成本与降级治理</td>
+              <td class="yes">有</td>
+              <td class="partial">部分（平台计费）</td>
+              <td class="no">无</td>
+            </tr>
+            <tr>
+              <td>生产成熟度</td>
+              <td class="partial">原型</td>
+              <td class="partial">中</td>
+              <td class="yes">高</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        数据来源：项目仓库、固定评测用例与本地运行记录。评测为规则化离线用例，用于回归和演示，不等同于线上监控、人工抽检或 LLM-as-judge 平台。
+      </p>
+    </section>
+
+    <section class="section" id="shots">
+      <div class="section-head">
+        <span class="section-index">05</span>
+        <div>
+          <h2>更多截图</h2>
+          <p>以下截图来自本地运行的项目，重点看订单事实、售后状态和管理后台的操作边界。</p>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="assets/product-detail.png" alt="商品详情页，展示价格、库存、活动价和售后规则" width="1570" height="805">
+          <figcaption>商品详情：价格、库存、活动价和售后规则来自业务后端，客服工具查询同一套事实。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/admin-products.png" alt="管理后台商品管理页，展示商品列表与新增表单" width="1570" height="805">
+          <figcaption>商品管理：商品、库存、分类和状态在后台维护，前台与客服读取同一份数据。</figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <img src="assets/orders.png" alt="商城订单列表与售后入口" width="1570" height="805">
+          <figcaption>订单列表：从订单上下文发起客服咨询或售后申请，减少用户重复描述。</figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <img src="assets/architecture.svg" alt="系统架构图：商城前台、管理后台、Spring Boot 业务后端、MySQL、客服 Agent 与模型服务" width="1200" height="700">
+          <figcaption>系统架构：前端内嵌于 Spring Boot；Agent 通过服务令牌调用业务事实接口，模型服务只负责理解与生成。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="section-head">
+        <span class="section-index">06</span>
+        <div>
+          <h2>链接</h2>
+          <p>代码不在页面中展示；仓库公开，欢迎看实现和运行方式。</p>
+        </div>
+      </div>
+      <div class="link-row">
+        <a class="button primary" href="https://github.com/zz-147/xiaoai-ecommerce" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a class="button" href="mailto:zz18567022935@outlook.com">zz18567022935@outlook.com</a>
+      </div>
+      <p class="link-note">如果你只想看一个真实运行的链路，我可以现场启动 MySQL、业务后端和 Agent，演示订单物流查询、退款审批与恢复。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>个人项目 · 小艾电商 · Spring Boot + FastAPI / LangGraph</span>
+      <span>支付与退款为模拟流程 · Designed &amp; built by 庄子剑</span>
+    </div>
+  </footer>
+</body>
+</html>

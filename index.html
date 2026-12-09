@@ -1,0 +1,464 @@
+﻿<!-- 庄子剑 · 作品集首页 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>庄子剑 · AI 应用开发作品集</title>
+  <meta name="description" content="庄子剑的作品集速览：校园网络数字孪生运维平台与小艾电商客服 Agent。">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1013;
+      --bg2: #14191e;
+      --ink: #eef0f2;
+      --muted: #a6b0b9;
+      --faint: #8b96a0;
+      --rule: rgba(238, 240, 242, 0.12);
+      --rule-strong: rgba(238, 240, 242, 0.22);
+      --campus: #e0a94a;
+      --commerce: #63b39a;
+      --max: 1120px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--link, var(--campus)); }
+    a:focus-visible, .button:focus-visible { outline: 2px solid var(--link, var(--campus)); outline-offset: 3px; }
+    ::selection { background: var(--campus); color: var(--bg); }
+    .mono { font-family: var(--font-mono); }
+    .nowrap { white-space: nowrap; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--ink); color: var(--bg); padding: 10px 14px; z-index: 50;
+    }
+    .skip:focus { left: 16px; top: 16px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--rule);
+      background: rgba(13, 16, 19, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: var(--max); margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; white-space: nowrap; }
+    .brand-mark { width: 20px; height: 20px; color: var(--campus); flex: none; }
+    .site-nav {
+      display: flex; align-items: center; gap: 22px; margin-left: auto;
+      font-size: 14px; color: var(--muted);
+    }
+    .site-nav a { padding: 8px 0; }
+    .site-nav a:hover { color: var(--ink); }
+    .nav-github {
+      font-family: var(--font-mono); font-size: 12px; color: var(--campus);
+      border: 1px solid var(--rule-strong); border-radius: 6px; padding: 7px 11px;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .nav-github:hover { border-color: var(--campus); }
+
+    main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero { padding: 68px 0 46px; }
+    .eyebrow {
+      margin: 0 0 14px; font-family: var(--font-mono); font-size: 12px;
+      letter-spacing: 0.04em; color: var(--campus);
+    }
+    h1 {
+      margin: 0 0 18px; max-width: 34ch;
+      font-size: clamp(34px, 4vw, 48px); line-height: 1.15;
+      letter-spacing: -0.03em; font-weight: 600;
+      text-wrap: balance;
+    }
+    .lede { margin: 0 0 24px; max-width: 66ch; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 16px;
+      border: 1px solid var(--rule-strong); border-radius: 6px;
+      font-size: 14px; color: var(--ink); background: transparent;
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    }
+    .button:hover { border-color: var(--link, var(--campus)); color: var(--link, var(--campus)); }
+    .button.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .button.primary:hover { background: var(--link, var(--campus)); border-color: var(--link, var(--campus)); color: var(--bg); }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 8px 26px;
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule);
+      font-family: var(--font-mono); font-size: 12px; color: var(--faint);
+    }
+    .hero-meta b { color: var(--ink); font-weight: 500; }
+
+    /* Sections */
+    .section { padding: 60px 0; border-top: 1px solid var(--rule); }
+    .section-head {
+      display: grid; grid-template-columns: 64px minmax(0, 1fr);
+      gap: 16px; margin-bottom: 28px;
+    }
+    .section-index { padding-top: 7px; font-family: var(--font-mono); font-size: 12px; color: var(--campus); }
+    .section-head h2 {
+      margin: 0 0 8px; font-size: clamp(24px, 2.6vw, 30px);
+      line-height: 1.3; letter-spacing: -0.02em; font-weight: 600;
+      text-wrap: balance;
+    }
+    .section-head p { margin: 0; max-width: 72ch; color: var(--muted); font-size: 15px; }
+
+    /* Quick table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    table { width: 100%; min-width: 880px; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 15px 16px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid var(--rule); line-height: 1.65;
+    }
+    th {
+      background: var(--bg2); color: var(--muted);
+      font-size: 12px; font-weight: 500; white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background-color 180ms ease; }
+    tbody tr:hover { background: rgba(238, 240, 242, 0.025); }
+    td:first-child { white-space: nowrap; color: var(--ink); }
+    .row-campus td:first-child { border-left: 2px solid var(--campus); }
+    .row-commerce td:first-child { border-left: 2px solid var(--commerce); }
+    .row-campus { --link: var(--campus); }
+    .row-commerce { --link: var(--commerce); }
+    .row-title { display: block; font-weight: 600; }
+    .row-tag {
+      display: inline-block; margin-top: 4px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+      color: var(--faint); border: 1px solid var(--rule); border-radius: 999px;
+      padding: 1px 7px; white-space: nowrap;
+    }
+    .td-muted { color: var(--muted); }
+    .td-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap; color: var(--link);
+      font-family: var(--font-mono); font-size: 12px;
+      border-bottom: 1px solid transparent; transition: border-color 180ms ease;
+    }
+    .td-link:hover { border-color: var(--link); }
+
+    /* Project cards */
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .project-card {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--rule); border-top: 2px solid var(--link);
+      background: var(--bg2);
+      transition: border-color 220ms ease, transform 220ms ease;
+    }
+    .project-card:hover { border-color: var(--rule-strong); border-top-color: var(--link); transform: translateY(-2px); }
+    .project-card img { width: 100%; border-bottom: 1px solid var(--rule); }
+    .project-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .project-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: 11px; color: var(--link); }
+    .project-body h3 { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+    .project-body ul { margin: 0 0 22px; padding: 0 0 0 18px; color: var(--muted); font-size: 14px; }
+    .project-body li { margin-bottom: 8px; }
+    .project-body li:last-child { margin-bottom: 0; }
+    .project-body strong { color: var(--ink); font-weight: 600; }
+    .project-body .button { margin-top: auto; align-self: flex-start; }
+    .card-campus { --link: var(--campus); }
+    .card-commerce { --link: var(--commerce); }
+
+    /* Tech grid */
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; border: 1px solid var(--rule); background: var(--rule);
+    }
+    .tech-cell { padding: 18px 20px; background: var(--bg); }
+    .tech-cell h3 {
+      margin: 0 0 8px; font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.03em; color: var(--campus);
+    }
+    .tech-cell p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+
+    /* Contact */
+    .contact-row {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 24px;
+      padding: 24px; border: 1px solid var(--rule); background: var(--bg2);
+    }
+    .contact-row p { margin: 0; color: var(--muted); font-size: 14px; }
+    .contact-row p + p { margin-top: 4px; }
+    .contact-row .mono { color: var(--ink); font-size: 14px; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--rule); }
+    .footer-inner {
+      max-width: var(--max); margin: 0 auto; padding: 26px 24px 38px;
+      display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 11px; line-height: 1.8; color: var(--faint);
+    }
+
+    /* Motion */
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .hero-copy { animation: rise 550ms ease-out both; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-copy { animation: none; }
+      .project-card { transition: none; }
+      .project-card:hover { transform: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { padding: 46px 0 34px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+      .section-head { grid-template-columns: 1fr; gap: 4px; }
+      .section-index { padding-top: 0; }
+      .site-nav { display: none; }
+    }
+    @media (max-width: 720px) {
+      .table-wrap { border: none; background: transparent; overflow: visible; }
+      table { min-width: 0; }
+      thead { display: none; }
+      tbody, tr, td { display: block; width: 100%; }
+      tbody tr {
+        margin-bottom: 16px; border: 1px solid var(--rule);
+        background: var(--bg2); border-left: 2px solid var(--link);
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      tbody tr:hover { background: var(--bg2); }
+      td {
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 16px; white-space: normal;
+      }
+      tbody tr td:last-child { border-bottom: none; }
+      td::before {
+        content: attr(data-label);
+        display: block; margin-bottom: 3px;
+        font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.03em;
+        color: var(--faint);
+      }
+      td:first-child { white-space: normal; }
+      .row-campus td:first-child, .row-commerce td:first-child { border-left: none; }
+    }
+    @media (max-width: 560px) {
+      .header-inner { padding: 14px 18px; }
+      main { padding: 0 18px; }
+      h1 { font-size: 32px; }
+      .tech-grid { grid-template-columns: 1fr; }
+      .contact-row { flex-direction: column; align-items: flex-start; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="作品集首页">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 19V7l8-3 8 3v12"></path>
+          <path d="M9 19v-5h6v5"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+        <span>庄子剑 · Portfolio</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#projects">项目速览</a>
+        <a href="#screens">项目截图</a>
+        <a href="#stack">技术栈</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/zz-147" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">庄子剑 · AI 应用开发 / AI 全栈实习 · 2027 届</p>
+        <h1><span class="nowrap">两个可运行的</span> <span class="nowrap">AI 应用项目</span></h1>
+        <p class="lede">
+          都由我独立完成：一个把校园网做成 3D 数字孪生，一个把电商客服接到订单、政策和售后流程上。
+          两个项目都能本地运行、代码公开；下面用一页说明它们解决什么问题、我怎么做的、结果如何。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">看项目速览</a>
+          <a class="button" href="mailto:zz18567022935@outlook.com">联系我</a>
+          <a class="button" href="https://github.com/zz-147" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="hero-meta">
+          <span>商丘学院应用科技学院 · 网络工程本科</span>
+          <span>可随时到岗 · 每周 5 天 · 可实习 6 个月</span>
+          <span><b>2</b> 个完整项目</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <div>
+          <h2>项目速览</h2>
+          <p>每个项目解决什么问题、我做了什么、有什么可验证的结果。详细过程在各自的案例页。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">两个项目的目标、做法、结果与详情链接</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col">解决的问题</th>
+              <th scope="col">核心做法</th>
+              <th scope="col">结果与证据</th>
+              <th scope="col">详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-campus">
+              <td data-label="项目">
+                <span class="row-title">校园网络数字孪生</span>
+                <span class="row-tag">个人项目</span>
+              </td>
+              <td class="td-muted" data-label="解决的问题">告警噪声大、根因定位靠人、网络教学抽象、AI 直接改设备不可控</td>
+              <td class="td-muted" data-label="核心做法">PT NC 真实数据采集 → 检测与告警收敛 → LangGraph 多角色 Agent → 3D 场景与人工确认</td>
+              <td class="td-muted" data-label="结果与证据">14 台设备纳管；42 个场景评测正确率 100%；38 条告警收敛为 1 个根因；1046 条离线测试</td>
+              <td data-label="详情"><a class="td-link" href="campus-twin-case/campus-twin-case.html">案例 →</a></td>
+            </tr>
+            <tr class="row-commerce">
+              <td data-label="项目">
+                <span class="row-title">小艾电商客服 Agent</span>
+                <span class="row-tag">独立开发</span>
+              </td>
+              <td class="td-muted" data-label="解决的问题">客服回答没有业务事实、政策检索不准、退款退货无人管控</td>
+              <td class="td-muted" data-label="核心做法">Spring Boot 商城与后台 → 4 个只读业务工具 → RAG 引用 → 2 条售后 Workflow + 人工审批</td>
+              <td class="td-muted" data-label="结果与证据">58 个后端接口；15 个固定评测用例；12 类意图路由；退款/退货可暂停恢复并保证幂等</td>
+              <td data-label="详情"><a class="td-link" href="ecommerce-case/ecommerce-case.html">案例 →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <div>
+          <h2>项目截图与关键点</h2>
+          <p>截图来自本地真实运行。每张卡片只保留三个最关键的信息，完整细节点进案例页。</p>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card card-campus">
+          <img src="campus-twin-case/assets/overview.png" alt="校园网络数字孪生 3D 大屏" width="1600" height="900" loading="lazy" decoding="async">
+          <div class="project-body">
+            <p class="project-kicker">01 / 校园网络数字孪生 · 个人项目</p>
+            <h3>真实数据驱动的 3D 运维与教学</h3>
+            <ul>
+              <li><strong>真实数据：</strong>PT NC 每 5 秒采集 14 台设备、15 台终端。</li>
+              <li><strong>AI 闭环：</strong>归因 → 建议 → 人工确认 → 执行后回读校验。</li>
+              <li><strong>教学：</strong>自然语言生成拓扑草案，一键应用到 3D 场景。</li>
+            </ul>
+            <a class="button" href="campus-twin-case/campus-twin-case.html">查看完整案例</a>
+          </div>
+        </article>
+
+        <article class="project-card card-commerce">
+          <img src="ecommerce-case/assets/shop-home.png" alt="小艾电商商城首页" width="1570" height="805" loading="lazy" decoding="async">
+          <div class="project-body">
+            <p class="project-kicker">02 / 小艾电商 · 独立开发</p>
+            <h3>把客服回答落到订单和售后流程</h3>
+            <ul>
+              <li><strong>事实工具：</strong>订单、物流、退款、商品检索，按用户校验。</li>
+              <li><strong>RAG：</strong>6 份政策文档，回答带引用，低置信转人工。</li>
+              <li><strong>Workflow：</strong>退款/退货走状态机，人工审批后恢复。</li>
+            </ul>
+            <a class="button" href="ecommerce-case/ecommerce-case.html">查看完整案例</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <div>
+          <h2>技术栈</h2>
+          <p>按“能独立完成一条完整链路”来选型，不追求堆名词。</p>
+        </div>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-cell">
+          <h3>AI 应用</h3>
+          <p>LangGraph / LangChain · Function Calling · RAG（BM25 + 向量 + RRF + rerank）· HITL · MCP · SSE · 评测</p>
+        </div>
+        <div class="tech-cell">
+          <h3>后端</h3>
+          <p>Python / FastAPI · Java 17 / Spring Boot 3.3 / JPA / Security · MySQL 8 · Docker Compose</p>
+        </div>
+        <div class="tech-cell">
+          <h3>前端与可视化</h3>
+          <p>React 19 / Vite · Three.js · 3D / SVG 拓扑 · 响应式页面</p>
+        </div>
+        <div class="tech-cell">
+          <h3>工程与质量</h3>
+          <p>GitHub Actions · pytest / unittest · 固定评测用例 · Trace · 成本治理 · 降级策略</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-head">
+        <span class="section-index">04</span>
+        <div>
+          <h2>联系方式</h2>
+          <p>想看真实运行可以约时间，我可以现场启动演示。</p>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div>
+          <p>AI 应用开发 / AI 全栈实习 · 南阳 · 可随时到岗</p>
+          <p><a class="mono" href="mailto:zz18567022935@outlook.com">zz18567022935@outlook.com</a></p>
+        </div>
+        <div class="link-row">
+          <a class="button" href="https://github.com/zz-147/campus-twin" target="_blank" rel="noopener">campus-twin</a>
+          <a class="button" href="https://github.com/zz-147/xiaoai-ecommerce" target="_blank" rel="noopener">xiaoai-ecommerce</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>庄子剑 · AI 应用开发 / AI 全栈 · 2027 届</span>
+      <span>两个个人项目 · 公开代码 · 截图来自本地真实运行</span>
+    </div>
+  </footer>
+</body>
+</html>
